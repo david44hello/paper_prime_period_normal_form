@@ -1,0 +1,1322 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Finite Tests at Each Large Prime Period Decide Whether an Exponentially Scaled Chain's Critical Values All Vanish},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Lap}{\Delta_t}
+\allowdisplaybreaks[1]
+
+\title[Finite tests at large prime periods]{Finite Tests at Each Large Prime Period Decide Whether an Exponentially Scaled Chain's Critical Values All Vanish}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37E40; Secondary 37J40, 37J51, 34C25}
+\keywords{discrete actions, twist maps, analytic normal forms, rational rotation numbers, periodic orbits, critical values, resonances, variational equations}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25770105}{December 29, 2026, 22:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PKNVN.XLCXX}{mathpreprints.org/PKNVN.XLCXX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We study real analytic nearest-neighbor actions on a cycle of $q$ sites with step $t=2\pi p/q$ and positive edge weights, in which the perturbation at each site enters through the product of a common amplitude $s$ and $e^{\lambda u}$, where $u$ is the displacement of that site and $\lambda\ne0$ is real. With one vertex fixed, the action has a critical value near the undisplaced configuration, and this value is an analytic function of $s$ and of the starting phase. We show that finitely many Taylor coefficients at each large prime period determine whether these critical values vanish at all periods. Let $I\subset(0,\pi)$ be an open interval. Suppose that for every step in $I$ whose reduced denominator is a sufficiently large prime $q$, and for every starting phase, the critical value vanishes through order $N(q)$ in $s$, where $N(q)\to\infty$ arbitrarily slowly. Then the critical values vanish identically at every rational step in $I$, on a common range of amplitudes over each compact subinterval. This follows from a joint analytic normal form. Locally in the step, after an analytic change of the vertex coordinate and subtraction of consecutive differences, each edge is the negative square of the displacement increment times a positive analytic function. No fixed finite order of vanishing suffices, and for $\lambda=0$ the normal form can fail. In the proof we approach each rational step through long tested cycles and obtain a periodic variational equation in the limit. A comparison of its actions for both signs of the amplitude eliminates the resonant terms.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PKNVN.XLCXX}{mathpreprints.org/PKNVN.XLCXX} and \href{https://github.com/david44hello/paper_prime_period_normal_form/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 22:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25770105}{doi:10.5281/zenodo.25770105} (latest \href{https://doi.org/10.5281/zenodo.25770104}{25770104}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime_period_normal_form/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_prime_period_normal_form/tree/main/lean}}
+\setcounter{footnote}{2}
+\section{Introduction}
+Consider a cyclic chain of \(q\) vertices with step \(t=2\pi p/q\) and
+reference phases \(y,y+t,\ldots,y+(q-1)t\).
+At zero amplitude all common displacements are critical and the only
+null direction of the Hessian is this translation. The local critical
+value with one vertex fixed is therefore well defined for each cycle
+under a small perturbation. The allowed size of the perturbation can
+depend on the cycle. We ask when tests on selected periods imply
+an analytic change of coordinates, uniform in the step, restoring
+the common-displacement family. We show that it is enough to test
+prime periods, and at each of them only finitely many Taylor
+coefficients of one scalar critical value for each starting phase.
+
+Let \(I\subset(0,\pi)\) be a nonempty open interval,
+\(\TT=\RR/(2\pi\ZZ)\) and \(\lambda\in\RR\setminus\{0\}\).
+Take a real analytic function \(L(y,d,z;t)\) near
+\(\TT\times\{0\}\times\{0\}\times I\), satisfying
+\begin{equation}\label{eq:base}
+ L(y,d,0;t)=-\tfrac12 k(y,t)d^2+O(d^3),\qquad k(y,t)>0.
+\end{equation}
+The variable \(d\) is the excess of the phase increment over \(t\), and
+\(z\) is the amplitude at the first vertex of the edge.
+At a rational step \(t=2\pi p/q\) in lowest terms, put \(y_j=y+jt\)
+and \(u_q=u_0\). The action is
+\begin{equation}\label{eq:action}
+ \mathcal S(y,t,s;u)=\sum_{j=0}^{q-1}
+  L(y_j+u_j,u_{j+1}-u_j,s e^{\lambda u_j};t).
+\end{equation}
+The scaling models, for instance, a perturbation whose size at
+a lifted phase \(x\) is proportional to \(e^{\lambda x}\), with the
+parameter at vertex \(j\) taken to be \(s e^{-\lambda y_j}\).
+The product at \(x=y_j+u_j\) is single valued in the reference phase.
+
+Set \(u_0=0\) and solve \(\partial_{u_j}\mathcal S=0\) for
+\(1\le j<q\), taking the germ with \(u=0\) at \(s=0\).
+The restricted Hessian at zero has quadratic form
+\(-\sum_j k(y_j,t)(v_{j+1}-v_j)^2\) with \(v_0=v_q=0\).
+It is negative definite, so the solution and its value
+\(E(y,t,s)\) are analytic in \(y,s\) for each such \(t\).
+We call \(E\) the anchored critical value.
+
+\begin{theorem}\label{thm:action}
+Let \(\lambda\ne0\), \(I\) and \(L\) be as above, with \eqref{eq:base}, and let
+\(E\) be the anchored critical value.
+Suppose that for every sufficiently large prime \(q\) and every reduced
+step \(t=2\pi p/q\) in \(I\), the Taylor coefficients of \(E(y,t,s)\)
+in \(s\) through degree \(N(q)\) vanish identically in \(y\), where
+\(N(q)\to\infty\) along the primes.  Then every point of \(I\)
+has a neighborhood such that for \(t\) in this neighborhood there are functions
+\(a(y,z;t)\) and \(W(y,z;t)\) near \(z=0\), both zero at \(z=0\), and
+\(K(y,d,z;t)>0\) near \(d=z=0\), all jointly real analytic and
+\(2\pi\)-periodic in \(y\), with
+\begin{equation}\label{eq:normal}
+\begin{split}
+ &L\big(y+a(y,z),\,d+a(y+t+d,z e^{\lambda d})-a(y,z),
+                       \,z e^{\lambda a(y,z)};t\big)\\
+ &\hspace{12mm}=W(y+t+d,z e^{\lambda d})-W(y,z)
+                                    -\tfrac12 d^2 K(y,d,z;t).
+\end{split}
+\end{equation}
+Here and below we sometimes omit \(t\) from function arguments.
+In particular, for every compact subinterval of \(I\) there is
+\(s_0>0\) such that for all rational steps in this subinterval and all
+phases \(y\) the critical configuration with \(u_0=0\) continues analytically
+to \(|s|<s_0\), and its value \(E(y,t,s)\) is zero there.
+\end{theorem}
+
+More generally, it suffices that for every rational \(t_0\in I\) there is
+a sequence of tested reduced steps \(t>t_0\) with \(q\to\infty\),
+\(q(t-t_0)\) bounded, and the tested orders tending to infinity.
+The prime hypothesis supplies these by rounding \(qt_0/(2\pi)\)
+strictly upwards for large primes \(q\). In particular one can use
+an arbitrarily sparse infinite subsequence of prime denominators,
+testing all the indicated numerators for those primes.
+
+To see the consequence of \eqref{eq:normal}, change variables by
+\[
+            u_j=b_j+a(y_j+b_j,s e^{\lambda b_j};t).
+\]
+For the edge starting at \(j\) take the first arguments in
+\eqref{eq:normal} to be \(y_j+b_j\) and \(z=s e^{\lambda b_j}\),
+and take \(d=b_{j+1}-b_j\). The second endpoint therefore has
+arguments \(y_{j+1}+b_{j+1}\) and \(z e^{\lambda d}=s e^{\lambda b_{j+1}}\).
+Each substitution is locally invertible since its derivative in
+\(b_j\) at \(s=0\) is one. The \(W\) terms telescope. The action becomes
+a sum of negative squares of \(b_{j+1}-b_j\) with positive weights.
+Every constant list \(b_j=b\) is critical with value zero, and its
+Hessian is strictly negative transverse to these lists.
+The equation \(b+a(y+b,s e^{\lambda b};t)=0\) fixes the anchor.
+Compactness in phase and step gives the common amplitude range,
+independently of \(q\). This also proves necessity of the tests.
+
+\paragraph{The role of the hypotheses.}
+The edge \(-d^2/2+z\cos(3y)\) passes the first-order tests at all
+prime denominators greater than three by summing the Fourier mode.
+At \(t=2\pi/3\), if that step belongs to \(I\), the first coefficient
+is \(3\cos(3y)\). It is essential that higher-order tests can detect
+an obstruction at a lower period.
+For any fixed integer \(m\ge1\) the edge \(-d^2/2+z^{m+1}\)
+passes all tests through order \(m\). Its anchored value has leading
+term \(q s^{m+1}\), since the displacements start at order \(m+1\).
+Thus a fixed finite order cannot suffice.
+The nonzero exponent matters as well. For \(\lambda=0\) the edge
+\(-d^2/2+zd\) passes every test because the linear increments sum
+to zero. But in \eqref{eq:normal} the coefficient of \(zd\) on the
+left would have phase mean one, as the change contributes a
+difference of translates. On the right the mean would be zero.
+
+\paragraph{Related questions.}
+Periodic invariant curves of a fixed rational rotation in analytic
+families of exact twist maps are studied by Fierobe and Sorrentino
+\cite{FS}. In \eqref{eq:action} the step also enters the edge
+itself and the amplitudes depend on the displacements. The issue is
+propagation from other periods to a specified rational step.
+Our use of Fourier division in a complex step variable was motivated
+by the two divisions for billiards in \cite[\S4]{Phase}, including
+the estimate of \cite[Lemma 3.5]{Collar}, and their
+modification for filled twist bands in \cite{Chen}. We give our
+division argument here. No existence or rigidity theorem for billiards
+is needed.
+
+\subsection*{Idea of the proof}
+We remove the unwanted constant and linear terms in the edge increment
+\(d\) at successive orders in \(z\),
+by changes of the vertex coordinate and by subtracting consecutive
+differences. Each removal requires a periodic solution \(v\) of an equation
+\(v(y+t)-v(y)=f(y)\), where \(f\) is a coefficient of such a term.
+At a rational step \(t_0=2\pi p_0/q_0\) the Fourier coefficients of \(f\)
+with index divisible by \(q_0\) are an obstruction. The hypothesis need not
+say anything about the period \(q_0\) itself, and the first example above
+shows that low-order tests at other periods need not see these coefficients.
+
+To test them we approach \(t_0\) by tested steps \(t=t_0+\nu\) on long
+cycles, with \(q\nu\) bounded, and scale the amplitude \(s\) as a suitable
+power of \(\nu\). Passing to momentum variables, we show that the stationary
+chains converge, order by order in the scaled amplitude, to stationary
+loops of a variational equation in one continuous variable
+(Section~\ref{sec:formal}). Its kinetic weight is the harmonic mean of
+\(k\) over the \(q_0\) translates, and its drift and its potential are,
+after completing the square, exactly the resonant parts that we want to
+remove. Since the tested orders
+tend to infinity, the limiting loops have zero action to all orders.
+
+If only a potential is present, a computation to second order shows that it
+vanishes. The main step is the case of a drift and a potential together
+(Section~\ref{sec:real}). Even when the effective amplitude is an even
+power of the original one, the unique formal solution in that power gives
+loops for both signs by analytic shooting. We continue these loops to
+arbitrarily large height. If the resonant terms did not vanish, the action
+at large height would be governed by a nonnegative function \(H\) with
+zeros, the same for both signs, and by a term of lower order with a
+coefficient \(D_\pm\) that depends on the sign. At each zero of \(H\) both
+\(D_+\) and \(D_-\) are nonnegative and their sum is positive. Where
+\(D_\pm>0\), the cost of passing a zero of \(H\) grows with the size of the
+loop, at a rate determined by the order of the zero. For each sign,
+boundedness of the action therefore forces a zero of a certain order at which
+\(D_\pm\) vanishes, and it excludes certain other orders at zeros where
+\(D_\pm>0\). A zero with \(D_\pm=0\) for one sign has \(D_\mp>0\) for the
+other, and this makes the two sets of restrictions incompatible
+(Section~\ref{sec:crossing}).
+
+All resonant coefficients therefore vanish at every rational step, the
+difference equations have solutions that are analytic in \(t\), and
+\eqref{eq:normal} follows as a formal series. For convergence
+(Section~\ref{sec:converge}) we let \(t\) be complex. Away from the real
+axis each inverse difference operator is bounded by a constant times
+\(1/|\operatorname{Im}t|\). The recursion uses two of them, and a contraction
+argument for \(|s|\le c|\operatorname{Im}t|^4\) bounds the \(j\)th Taylor
+coefficient of the stationary solution in \(s\) by
+\(C_1(C_2|\operatorname{Im}t|^{-4})^j\). A logarithmic mean over small disks
+removes the singular factor on the real axis.
+
+\section{Rigidity of the limiting variational equation}\label{sec:real}
+
+Let \(T>0\). In this section unmarked integrals are over a period
+of length \(T\), and \(\av f=T^{-1}\int f\). A stationary loop solves the
+Euler--Lagrange equation with both value and derivative periodic.
+
+\begin{proposition}\label{prop:real}
+Let \(A,C,B\) be real analytic \(T\)-periodic functions with
+\(A>0\), \(\av{C}=\av{B}=0\), and let \(\mu\ne0\) be real.
+Write \(X=x+u(x)\) and \(w=r e^{\mu u(x)}\). Consider
+\begin{equation}\label{eq:real-action}
+ \int\left\{-\tfrac12 A(X)\big(u'-wC(X)\big)^2
+                       +\tfrac12 w^2B(X)\right\}\dd x .
+\end{equation}
+Suppose for a dense set of initial points \(y\) there is a formal
+stationary \(T\)-periodic loop \(u=O(r)\), that is, a power series in \(r\) whose
+coefficients are \(T\)-periodic functions of \(x\), with \(u(y)=0\) and
+action identically zero as a series in \(r\).
+Then \(C=B=0\).
+\end{proposition}
+
+\begin{proof}
+We first obtain a foliation by stationary loops for each sign of
+the amplitude. Its large loops will impose conflicting conditions
+on the cost of traversing one turn.
+
+\subsection{Shooting and a change of coordinate}
+
+We can take \(\mu>0\) by replacing \(u(x)\) by \(-u(-x)\)
+and reflecting the arguments of \(A,C,B\) if necessary.
+Use the momentum \(P=A(X)(u'-w C(X))\) of the negative of
+\eqref{eq:real-action}. The first order system is analytic near
+\(u=P=r=0\). At this solution the linearization for fixed \(r=0\)
+is \(\dot P=0,\ \dot u=P/A(x)\), where dots denote differentiation
+in \(x\) of the linearized variables. Starting at \(u(y)=0\),
+the derivative of \(u(y+T)\) with respect to initial momentum is
+\(\int 1/A>0\). Thus a unique small analytic initial momentum
+makes \(u(y+T)=0\), uniformly for \(y\) modulo \(T\).
+Its Taylor series must be the formal initial momentum wherever
+the latter was given. The momentum mismatch and the action
+therefore vanish to all orders for a dense set of \(y\).
+Analyticity gives periodicity and zero action for every \(y\)
+and all small real \(r\) of either sign.
+
+Fix \(r=\sigma\in\{1,-1\}\). For every sufficiently negative \(a\)
+we obtain a stationary loop with \(u(0)=a\) by taking
+\(a+u_0(x+a)\), where \(u_0\) is the loop just constructed
+at \(y=a,\ r=\sigma e^{\mu a}\). Translation of the integral
+shows that the action is still zero. The derivative in \(a\)
+tends uniformly to one at the negative end by the analytic
+dependence and periodicity in the starting point.
+
+We now straighten the kinetic energy. Set \(Z=e^{\mu u}\) and
+take the unique periodic solution of \(F'+\mu F=AC\).
+The identity
+\[
+       (ZF(X))'=ZF'(X)+ZA(X)C(X)u'
+\]
+removes the term linear in the velocity. Put
+\[
+ a_0=\av{\sqrt A},\qquad f(0)=0,\quad f'=\sqrt A/a_0,\qquad
+ Y=f(X)=x+v,\quad p=Y',\quad M=e^{\mu v}.
+\]
+Then \(f(X+T)=f(X)+T\) and \(Z=M b(Y)\), where
+\(b(Y)=\exp(\mu(f^{-1}(Y)-Y))\). Define, with \(X=f^{-1}(Y)\),
+\[
+ V(Y)=\frac{A(X)}{2a_0^2},\quad
+ J_0(Y)=\frac{b(Y)F'(X)}{a_0^2},\quad
+ H(Y)=\frac{b(Y)^2(AC^2-B)(X)}{a_0^2}.
+\]
+Negate \eqref{eq:real-action} and divide by \(a_0^2\).
+Since \(\int A(X)X'\,\dd x=\int_0^T A(X)\,\dd X\), our loops
+are stationary with
+\begin{equation}\label{eq:straight}
+ \int\left(\tfrac12 p^2+V(Y)+\sigma M J_0(Y)
+                      +\tfrac12 M^2 H(Y)\right)\dd x
+           =c_*:=a_0^{-2}\int_0^T A(X)\,\dd X .
+\end{equation}
+The potential \(U(x,Y)\) comprising the last three terms uses
+\(M=e^{\mu(Y-x)}\). The equation is \(Y''=U_Y(x,Y)\).
+If \(H\equiv0\), then \(\av{AC^2}=\av{B}=0\), proving the
+proposition. Suppose henceforth that \(H\not\equiv0\).
+
+\subsection{Ordered continuation}
+
+Use the initial value \(\alpha=Y(0)=f(a)\) as parameter.
+The derivative \(Y_\alpha\) is positive on the initial family
+since \(f'>0\). Continue the analytic branch in increasing
+\(\alpha\) while \(Y_\alpha>0\), keeping \(v\) periodic.
+We claim that \(\max v\) becomes arbitrarily large.
+
+Otherwise \(\alpha\) has a finite upper endpoint. Along a final
+part of the branch \(v\) is bounded below by order, and bounded
+above by assumption. The equation bounds \(v''\), so periodicity
+bounds \(v'\) as well. Compactness and monotonicity give a limiting
+solution in \(C^1\), hence in \(C^2\) by the equation.
+The positive periodic Jacobi fields \(Y_\alpha\), normalized by
+their maxima, have a subsequence converging in \(C^1\) by the
+same argument using their uniformly bounded equation coefficients.
+The limit \(J_*\) has maximum one and solves
+\(J_*''=U_{YY}(x,Y)J_*\) on the limiting solution. A zero of this
+nonnegative field would have zero derivative, contradicting uniqueness.
+
+The Jacobi field with data \((0,1)\) is
+\[
+           J_*(0)J_*(x)\int_0^x J_*(s)^{-2}\,\dd s .
+\]
+Its value at \(T\) is positive. Shooting for
+\(Y(T)=\alpha+T\) thus continues the branch analytically
+through the endpoint. Periodicity of the derivative and
+\eqref{eq:straight} persist by analytic identity. The new
+initial-value derivative at the endpoint equals \(J_*/J_*(0)\)
+by uniqueness for the two endpoint values. It stays positive
+on an extended interval, a contradiction.
+
+\subsection{Bounds at large height}
+
+Write \(R=\max M\). Vary \(Y(x)\) to \(Y(x+\epsilon)\).
+After translating the integral, the only change is multiplication
+of \(M\) by \(e^{\mu\epsilon}\). Stationarity gives
+\(\int M^2 H=-\int \sigma M J_0\). Together with
+\eqref{eq:straight} this gives \(\int p^2=O(1+R)\).
+The periodic quantity \(E=p^2/2-U(x,Y)\) satisfies
+\begin{align}
+ E'+2\mu E&=\mu(p^2-2V-\sigma M J_0),\label{eq:upperE}\\
+ E'+\mu E&=\mu(p^2/2-V+M^2H/2).\label{eq:lowerE}
+\end{align}
+For \(c>0\) the periodic inverse of \(\partial_x+c\) integrates
+against \(e^{-cs}/(1-e^{-cT})\) at delay \(0\le s<T\).
+This kernel has positive upper and lower bounds. By
+\eqref{eq:upperE}, \(\|E\|_\infty=O(1+R)\), so for large \(R\)
+\[
+    p^2/M^2-H(Y)=O(1/R)
+       \qquad\text{wherever}\qquad v\ge\max v-2T .
+\]
+Start at a maximum of \(v\) and follow it for one period or until
+its first drop by \(2T\), whichever comes first. On this portion
+\(Y\) covers all residues modulo \(T\). Its net change is \(T\)
+without a drop, and at most \(-T\) in case of a drop.
+Since \(R\) can be arbitrarily large, \(H\ge0\). At the maximum
+\(p=1\), so \(H\) has a zero by compactness.
+
+Put \(h=\sqrt H\) with the nonnegative square root. On a period
+\[
+ \int (p^2+M^2 H)/2\,\dd x
+ \ \ge\ \int |p|M h(Y)\,\dd x
+ \ \ge\ R e^{-2\mu T}\int_0^T h(Y)\,\dd Y .
+\]
+The final inequality uses the portion just described and a
+primitive of \(h\) on the line. By \eqref{eq:lowerE} and boundedness
+of \(V\), \(E\ge cR-O(1)\) everywhere for a fixed \(c>0\).
+At a minimum of \(v\) we have \(p=1\) and
+\(E\le 1/2+\|V\|_\infty+M\|J_0\|_\infty\). Thus
+\(\min M\ge c'R\) for large \(R\) with some \(c'>0\).
+In particular \(\alpha\) tends to \(+\infty\). At the other end
+\(v\) tends uniformly to \(-\infty\) by the small family and
+boundedness of \(f(X)-X\). Thus for each sign the ordered
+family fills the whole cylinder of periodic \(v\).
+
+\subsection{A bound on comparison loops}
+
+Write \(P_*(x,Y)\) for the slope of the unique extremal in
+this family through \((x,Y)\). It is analytic since
+\(Y_\alpha>0\), and invariant under \((x,Y)\mapsto(x+T,Y+T)\).
+The equation gives
+\((P_*)_x+P_*(P_*)_Y=U_Y\), so
+\[
+                  P_*\,\dd Y+(U-P_*^2/2)\,\dd x
+\]
+is closed on the cylinder with this identification. Its period
+is \(c_*\) by integration along one extremal. Every piecewise
+smooth periodic \(v\) gives a loop with that same period. Its action
+in \eqref{eq:straight} exceeds or equals \(c_*\) since the
+difference is \(\int(p-P_*)^2/2\).
+
+Take the periodic solution \(J\) of \(J'+\mu J=h\) and put
+\(D_\sigma=\sigma J_0+\mu J\). Integration of
+\((MJ(Y))'=M h(Y)p-\mu M J(Y)\) gives, with \(D=D_\sigma\),
+\begin{equation}\label{eq:loop-bound}
+ \mathcal L_D[v]:=\int\left(\tfrac12(p-M h(Y))^2+M D(Y)\right)\dd x
+       \ \ge\ c_*-\int V(Y)\,\dd x .
+\end{equation}
+Equality holds throughout the stationary family. Thus for a
+constant \(C_0\) the left side is bounded below by \(-C_0\) on
+all comparisons, and bounded above by \(C_0\) along solutions
+with \(\min M\to\infty\). Also \(D_++D_-=2\mu J>0\) by the
+positive kernel. The zeros of \(H\) are finite in number modulo \(T\)
+and of even order. Both \(h\) and the two \(D\) functions are analytic
+up to each zero from each side.
+
+\subsection{The largest order of vanishing}
+
+Let \(2N\) be the largest order of a zero of \(H\). For \(R>1\) put
+\[
+ W(R)=
+ \begin{cases}
+ \log R,&N=1,\\
+ R^{(N-1)/(2N)},&N>1 .
+ \end{cases}
+\]
+First, for either \(D\) and every angle \(a\), we claim that for large \(R\)
+\begin{equation}\label{eq:offset-bound}
+          R D(a)\ge -K\big(R^2 H(a)+W(R)\big)
+\end{equation}
+with \(K\) independent of \(a\). Choose \(Y(0)=a\bmod T\) so that
+\(R\le M(0)\le e^{\mu T}R\). Move \(Y\) forward by \(T\) at speed
+\(p=M h(Y)+\sqrt R\), then hold it fixed to time \(T\).
+This makes \(v\) periodic. Throughout the construction \(M\asymp R\),
+meaning that the ratio stays between two positive constants.
+The rise takes at most
+\[
+             K_1\int_0^T\frac{\dd Y}{R h(Y)+\sqrt R}
+                          \le K_2 W(R)/R=o(1).
+\]
+Indeed the speed is at least \(\sqrt R\), and near a zero of order
+\(2d\) the root \(h\) is comparable to distance to the power \(d\).
+Splitting there at distance \(R^{-1/(2d)}\) gives the bound.
+The absolute cost of the rise is \(O(W(R))\). When \(D(a)<0\)
+the remaining cost is at most \(K_3 R^2 H(a)+c_1 R D(a)\)
+for a fixed \(c_1>0\). The lower bound in \eqref{eq:loop-bound}
+proves \eqref{eq:offset-bound}. In particular each \(D\) is
+nonnegative at every zero of \(H\).
+
+Choose a sign with \(D>0\) at a zero of order \(2N\).
+On its high solutions put \(R=\max M\), so \(M\asymp R\), and
+write \(D^+=\max(D,0)\), \(D^-=\max(-D,0)\). Then
+\begin{equation}\label{eq:cost-Q}
+ c_2 W(R)\ \le\
+ Q:=\int\big(\tfrac12(p-Mh)^2+M D^+\big)\dd x
+ \ \le\ C_0+\int M D^-\,\dd x .
+\end{equation}
+For the lower bound restrict to a fixed interval around that
+zero with \(D\ge c_3>0\). The integrand dominates a constant
+times \(|p|/(h+R^{-1/2})\), by writing
+\(|p|\le |p-Mh|+Mh\) and absorbing \(\sqrt R\,|p-Mh|\)
+into the square and \(M D^+\). Since \(Y\) winds once, the integral
+dominates a constant times the integral of
+\((h+R^{-1/2})^{-1}\) over the interval, which has order \(W(R)\).
+
+If \(N=1\), then \(D^-\le K h\). But
+\(\int M h\le T+\sqrt{2TQ}\) since \(\int p=T\), contradicting
+\eqref{eq:cost-Q}. Let \(N>1\), \(\beta=(N-1)/(2N)\).
+On any negative side of \(D\) next to a zero of \(H\) of order \(2d\),
+write \(D=-l s^j+O(s^{j+1})\) at one-sided distance \(s\), where
+\(l>0\) and \(j\ge1\) is an integer. Here \(j\ge1\) because \(D\) is continuous
+and nonnegative at the zeros of \(H\), so it vanishes at this zero.
+Using \(R=s^{-2d/(2-\beta)}\) in \eqref{eq:offset-bound} yields
+\begin{equation}\label{eq:order-match}
+                 j\ge\frac{2d(1-\beta)}{2-\beta}
+                    =\frac{2d(N+1)}{3N+1}.
+\end{equation}
+
+There must be equality somewhere. Otherwise on each such side
+with \(j<d\) discard distances \(s<R^{-1/(2d-j)}\). There
+\(M D^-=O(R^{2(d-j)/(2d-j)})=o(R^\beta)\) by strict
+\eqref{eq:order-match}. Outside the discarded parts set
+\(g=D^-/h\) and put \(g=0\) on them and at all zeros.
+Then \(\|g\|_\infty=o(R^{\beta/2})\), since the ratio is bounded
+for \(j\ge d\) and otherwise is \(O(R^{(d-j)/(2d-j)})\).
+Thus
+\[
+ \int M D^-\,\dd x
+ \le o(R^\beta)+\int p\,g(Y)\,\dd x+\sqrt{2TQ}\,\|g\|_\infty
+ \le \tfrac12 Q+o(R^\beta).
+\]
+Here an absolutely continuous primitive of \(g\) gives
+\(\int p\,g(Y)\,\dd x=\int_0^T g(Y)\,\dd Y\) even with backtracking. This contradicts \eqref{eq:cost-Q}.
+At equality \(3N+1\) divides \(2d(N+1)\). Its greatest common
+divisor with \(2(N+1)\) divides four and must exceed two since
+\(d\le N\). Hence \(N\equiv1\bmod4\) and \(N\ge5\).
+
+We have obtained all the hypotheses of Lemma~\ref{lem:crossing}
+below for the two functions \(D_\sigma\). That lemma gives
+a contradiction, completing the proof.
+\end{proof}
+\section{The cost of a second crossing}\label{sec:crossing}
+
+We give the comparison argument in a form allowing bounded errors in
+the action. The key point is to compute the leading cost twice, once
+on a comparison loop and once in a lower bound for all loops. The
+coefficients agree. A smaller positive contribution can then rule
+out cancellation even when the leading powers match.
+
+\begin{lemma}\label{lem:crossing}
+Let $\mu,T>0$ and let $H$ be a nonnegative, nonzero real analytic
+$T$-periodic function with zeros. Write $h=\sqrt H$ and let $2N$
+be the largest order of a zero of $H$. Assume $N\ge5$.
+Let $D_+,D_-$ be real continuous $T$-periodic functions, analytic
+off the zeros of $H$ and analytic up to each zero from either side.
+At every such zero suppose $D_\pm\ge0$ and $D_++D_->0$.
+
+For a $T$-periodic Lipschitz function $v$ and $\sigma\in\{+,-\}$ put
+\[
+ Y=x+v,\qquad p=Y',\qquad M=e^{\mu v},\qquad
+ L_\sigma=\tfrac12\big(p-Mh(Y)\big)^2+M D_\sigma(Y).
+\]
+It is impossible that the following two conditions hold both for $\sigma=+$ and for $\sigma=-$.
+\begin{enumerate}
+\item The integrals $\int_0^T L_\sigma\,dx$ are bounded below
+uniformly over all such $v$.
+\item There is a sequence of such $v$ with
+$\min M\to\infty$ on which these integrals are bounded above.
+\end{enumerate}
+\end{lemma}
+
+It suffices in the first condition to test piecewise smooth loops,
+by approximation in the uniform and $W^{1,2}$ norms.
+We suppress $\sigma$ when the sign is fixed. At a zero $a_i$ write
+\[
+  h(a_i+s)=A_i|s|^{d_i}(1+O(|s|)),\qquad A_i>0 .
+\]
+Call the zero \emph{strict} for a sign if $D(a_i)>0$ and
+\emph{saturated} if $D(a_i)=0$.
+
+\subsection{The two restrictions for one sign}
+
+Assume both conditions of Lemma~\ref{lem:crossing}. Consider a sign
+having at least one strict zero. Let $n$ be the largest $d_i$ among
+its strict zeros and suppose $n\ge (3N+1)/4$. In particular $n\ge4$.
+We prove the following two assertions.
+\begin{enumerate}
+\item There is a saturated zero with $d_i=(3n+1)/4$.
+\item There is no strict zero with $n/2<d_i<n$.
+\end{enumerate}
+To see how these suffice, choose a sign for which some zero of order
+$2N$ is strict. Then $n=N$. The saturated zero given by the first
+assertion is strict for the opposite sign. Thus the largest strict
+index $n'$ for the opposite sign satisfies $n'\ge(3N+1)/4$.
+Applying the first assertion again produces a zero strict for
+the original sign with index
+\[
+             N/2 < (3n'+1)/4 \le (3N+1)/4 < N .
+\]
+This contradicts the second assertion. It remains to prove the two
+assertions for the fixed sign.
+
+\subsection{Cost near a strict zero}
+
+Put $b_d=(d-1)/(2d)$ and $b=b_n$. Fix small disjoint intervals about
+the strict zeros, with $D$ bounded below by a positive constant and
+with no other zeros of $H$ in their closures. On the interval about
+$a_i$ put
+\[
+     g_i(Y,M)=\sqrt{M^2 h(Y)^2+2M D(Y)}-M h(Y).
+\]
+The inequality $L\ge p g_i$ is an equality when $p=Mh+g_i$.
+For $d=d_i>1$ define
+\[
+ c_i=\int_\RR
+ \left(\sqrt{A_i^2 t^{2d}+2D(a_i)}-A_i|t|^d\right)\,dt>0 .
+\]
+Set $Y=a_i+s$ and $M=R_0 e^{\mu s}$. On integrating over the
+interval in $s$ we obtain, as $R_0\to\infty$,
+\begin{equation}\label{eq:peakcost}
+\begin{aligned}
+ \int g_i\,ds
+    &=c_i R_0^{b_d}
+        +O\big(R_0^{b_d-1/(2d)}\log(2R_0)\big),\\
+ \int M\partial_M g_i\,ds
+    &=b_d c_i R_0^{b_d}
+        +O\big(R_0^{b_d-1/(2d)}\log(2R_0)\big).
+\end{aligned}
+\end{equation}
+The same formulas hold with a fixed smooth cutoff supported in the
+interval and equal to one near its center. When $d=1$ both integrals
+are $O(\log(2R_0))$.
+
+Indeed, writing $q_i=Mh+g_i$, one has
+\[
+      g_i=\frac{2M D}{q_i+Mh},\qquad
+      M\partial_M g_i=\frac{g_i^2}{2q_i}.
+\]
+In each expression replace $M,D,h$ by $R_0,D(a_i),A_i|s|^d$.
+The relative errors are $O(|s|)$ since the terms forming the
+denominators are nonnegative and have those relative errors.
+Thus the absolute error is bounded by a constant times
+$|s|\sqrt{R_0}/(1+\sqrt{R_0}|s|^d)$. Its integral for $d>1$
+has the bound in \eqref{eq:peakcost}. The frozen integral of $g_i$
+on the whole line scales as $c_i R_0^{b_d}$ by the change
+$t=R_0^{1/(2d)}s$. Differentiating in $R_0$ gives the second
+coefficient. Both differentiation on compact parameter intervals
+and the $O(1)$ bound on the discarded tails follow from the bound
+$C|s|^{-d}$ away from zero. For $d=1$ integrate the bound
+$C\sqrt{R_0}/(1+\sqrt{R_0}|s|)$ on the given interval.
+
+Away from the strict zeros define
+\begin{equation}\label{eq:pastcost}
+ P(Y)=\frac{\mu b}{1-e^{-\mu bT}}
+       \sum_{\substack{i\ \mathrm{strict}\\d_i=n}}
+          c_i e^{-\mu b\ell_i(Y)},\qquad
+ \ell_i(Y)=(Y-a_i)\bmod T\ \in(0,T).
+\end{equation}
+The function $P$ is positive and smooth near every saturated zero.
+
+\subsection{The comparison loop}
+
+At a saturated zero $a$ consider a side where $D$ is negative.
+With $\epsilon\in\{-1,1\}$ specifying that side, as $s\downarrow0$
+write
+\[
+ D(a+\epsilon s)=-c s^j(1+O(s)),\qquad
+ h(a+\epsilon s)=A s^d(1+O(s)),\qquad c,A>0 .
+\]
+Here $j\ge1$ is an integer. For $j<d$ set
+\[
+ \gamma=\frac1{2d-j},\qquad
+ \alpha=\frac{2(d-j)}{2d-j},\qquad
+ G=\max_{t\ge0}\left(c t^j-\tfrac12 A^2t^{2d}\right)>0 .
+\]
+We claim
+\begin{equation}\label{eq:gain}
+          \alpha\le b,\qquad
+          \alpha=b\ \Longrightarrow\ G\le P(a).
+\end{equation}
+
+Let $a$ tend to $+\infty$ through translates by integer multiples of
+$T$. Set $R=e^{\mu(a+T)}$, $R_x=R e^{-\mu x}$ and fix a maximizing
+$t$ in the definition of $G$. The slow part of the loop follows
+\[
+                    Y_s(x)=a+T+\epsilon t R_x^{-\gamma}.
+\]
+Start at $Y(0)=Y_s(T)-T$ and rise at the speed $p=q(Y)$ specified
+below until meeting $Y_s(x)$ at time $\tau$. Then follow $Y_s$
+to time $T$, giving periodic $v$. On the rise put $Z=e^{\mu Y}$ and use
+\[
+ q(Y)=
+ \begin{cases}
+ \sqrt{Z^2h(Y)^2+2Z D(Y)} & \text{in the strict intervals},\\
+ Z h(Y)+\sqrt{Z|D(Y)|}+R^b & \text{elsewhere}.
+ \end{cases}
+\]
+Up to height $a+T+1$ we have $Z\asymp R$ and $q\ge c_0R^b$
+for large $R$, with $c_0>0$. Integrating $1/q$ gives the rising arc,
+which therefore meets the slow part in time $\tau=O(R^{-b})$.
+
+First replace $M$ by $Z$ in the rising cost. In each strict interval
+$L/q=g_i(Y,Z)$. These intervals are crossed once each in full.
+By \eqref{eq:peakcost} their total contribution is
+\[
+       R^b \sum_{\substack{i\ \mathrm{strict}\\d_i=n}}
+            c_i e^{-\mu b\ell_i(a)}+o(R^b).
+\]
+Off these intervals the sum of the kinetic square and the absolute
+potential contributes at most a constant times
+\[
+     \int\frac{R |D|+R^{2b}}{R h+\sqrt{R|D|}+R^b}\,dY=o(R^b).
+\]
+For the term $R^{2b}$ divide by $R^b$ and use dominated convergence
+off the finitely many zeros on a fixed translated interval.
+For the first term, at distance $s$ from any remaining zero with
+index $d_i$ the integrand is bounded by
+$C\min(s^{1-d_i},\sqrt{R s})$ since $|D|\le Cs$.
+For $d_i>2$ the integral is $O(R^{(d_i-2)/(2d_i-1)})$
+by splitting at $s=R^{-1/(2d_i-1)}$. The exponent is below $b$
+since $2d_i-1<3n$. For $d_i\le2$ the bound is $O(\log(2R))$.
+
+Restoring $M=Z e^{-\mu x}$ costs $o(R^b)$. Indeed the integrated
+absolute potential at $Z$ is $O(R^b)$ and the relative change
+is $O(R^{-b})$. Also
+\[
+   \int_0^\tau (Z-M)^2 h^2\,dx
+       \le C R^{-2b}\int_{\rm rise} Zh\,dY
+       = O(R^{1-2b})=o(R^b),
+\]
+since $q\ge Zh$ and $b>1/3$. Cauchy--Schwarz handles the cross
+term with $q-Zh$, whose squared integral in time is $O(R^b)$.
+
+On the slow part $p=O(R^{-\gamma})$ and
+$M=R_x(1+O(R^{-\gamma}))$. We have $Mh=O(R^{\alpha/2})$ and
+$L=-G R_x^\alpha+o(R^\alpha)$ uniformly. Thus the slow part costs
+\[
+         -G R^\alpha\frac{1-e^{-\mu\alpha T}}{\mu\alpha}
+           +o(R^\alpha).
+\]
+The uniform lower bound on the total proves \eqref{eq:gain}
+by \eqref{eq:pastcost}.
+
+It follows that every negative side satisfies
+\begin{equation}\label{eq:ordermatch}
+              j\ge\frac{2d(1-b)}{2-b}=\frac{2d(n+1)}{3n+1}.
+\end{equation}
+This includes $j\ge d$ automatically. Equality implies that
+$3n+1$ divides $2d(n+1)$. The greatest common divisor of $3n+1$
+and $2(n+1)$ divides four. Since
+$d\le N\le(4n-1)/3<(3n+1)/2$, that divisor must be four.
+Thus equality requires
+\[
+       n\equiv1\pmod4,\qquad d=(3n+1)/4,\qquad j=(n+1)/2,
+       \qquad \gamma=1/n .
+\]
+
+\subsection{A lower bound retaining smaller crossings}
+
+Use smooth cutoffs $0\le\chi_i\le1$ as in \eqref{eq:peakcost}.
+For a large fixed constant $B_0$ choose a smooth nondecreasing
+function $f$ on $[0,\infty)$ equal to the identity through $B_0$,
+with derivative at most one, and constant past $2B_0$. Put
+\[
+ t=M^{1-b/2}h(Y),\qquad g_0=-M^{b/2} f(t),\qquad
+ g=\sum_{i\ \mathrm{strict}}\chi_i g_i+
+       \left(1-\sum_{i\ \mathrm{strict}}\chi_i\right)g_0 .
+\]
+Completing a square gives
+\begin{equation}\label{eq:lowercost}
+     L\ge p g+V,\qquad V=MD-Mh g-\tfrac12g^2 .
+\end{equation}
+On strict intervals $V\ge0$ by concavity in $g$. Indeed $V$ is
+zero at $g_i$ and nonnegative at $g_0$ where $D\ge0$.
+Elsewhere we have
+\[
+               V=MD+M^b(tf(t)-f(t)^2/2).
+\]
+When $t\ge B_0$ the second term is at least $M^b t B_0/2$.
+On a negative side with $j<d$,
+\[
+ \frac{M |D|}{M^b t}=M^{-b/2}|D|/h
+     \le C M^{1-b-(1-b/2)j/d}t^{j/d-1}.
+\]
+This is bounded for $M,t\ge1$ by \eqref{eq:ordermatch}.
+For $j\ge d$ or away from the zeros the bound is immediate.
+Thus $V\ge0$ when $t\ge B_0$ if $B_0$ is large enough.
+
+When $t\le B_0$ outside the strict intervals and $M$ is large, we
+are within distance $s=O(M^{-(1-b/2)/d})$ of a saturated zero $a$,
+and $V=MD+M^2H/2$. On a negative side with strict inequality
+in \eqref{eq:ordermatch} we have $M|D|=o(M^b)$ uniformly there.
+On a side of equality we have $j<d$ and $\alpha=b$, so \eqref{eq:gain}
+applies. There $s=O(M^{-1/n})$ and Taylor expansion with
+$s M^{1/n}$ bounded gives
+\begin{equation}\label{eq:lowergain}
+         V\ge -G M^b-O(M^{b-1/n})
+           \ge -P(Y)M^b-O(M^{b-1/n})
+\end{equation}
+by \eqref{eq:gain} and the smoothness of $P$ near $a$.
+On nonnegative sides $V\ge0$.
+
+To integrate the first term in \eqref{eq:lowercost}, put
+\[
+ W(Y,M)=\int_0^\infty g(Y-s,M e^{-\mu s})\,ds,\qquad
+ U=\mu M\partial_M W .
+\]
+The integral and its logarithmic $M$ derivative converge locally
+uniformly for $M>0$. Indeed $g_i,M\partial_M g_i=O(\sqrt M)$
+at small $M$ on the strict intervals, and $g_0,M\partial_M g_0$
+are $O(M^{b/2})$ for all $M$ since $f(t)$ and $t f'(t)$ are bounded.
+Translation along the defining characteristic gives
+$(\partial_Y+\mu M\partial_M)W=g$. Together with the continuous
+$M$ derivative this gives $W\in C^1$ even at corners of $h$.
+As $M'=\mu(p-1)M$, along the loop $dW/dx=p g-U$ almost everywhere.
+Periodicity therefore gives
+\begin{equation}\label{eq:transfercost}
+                    \int_0^T p g\,dx=\int_0^T U\,dx .
+\end{equation}
+
+The part of $U$ coming from $g_0$ is $O(M^{b/2})$.
+All strict terms are nonnegative. Each strict zero with $d_i>1$
+contributes at least $c M^{b_{d_i}}$ uniformly in $Y$ for large $M$,
+by taking a full copy of its cutoff interval within the preceding
+two periods in \eqref{eq:peakcost}. Near each saturated zero the
+strict terms with $d_i=n$ contribute in total
+\begin{equation}\label{eq:pastsum}
+            P(Y)M^b+O(M^{b-1/(2n)}\log(2M)).
+\end{equation}
+Indeed the successive full copies have center amplitudes
+$R_k=M\exp[-\mu(\ell_i(Y)+kT)]$ for $k\ge0$. Use the second
+formula in \eqref{eq:peakcost} when $R_k\ge1$.
+The errors sum geometrically up to the logarithm, since
+$b-1/(2n)>0$. The tails with $R_k<1$ contribute $O(1)$ to both
+the integral and the sum of leading terms. The leading terms
+multiplied by $\mu$ yield precisely \eqref{eq:pastcost} times $M^b$.
+
+If no side realizes equality in \eqref{eq:ordermatch}, we obtain
+$U+V\ge c M^b$ uniformly for large $M$ from any strict term with
+$d_i=n$. By \eqref{eq:lowercost} and \eqref{eq:transfercost} this
+contradicts the upper bound along the given sequence.
+Thus equality occurs, proving the first assertion.
+
+If there is a strict zero with $n/2<d_i<n$, its contribution has
+exponent $b_{d_i}> b-1/(2n)\ge b/2$. On the negative sides of
+equality, combine \eqref{eq:lowergain} with \eqref{eq:pastsum}.
+The leading terms cancel in the lower bound and this additional
+strict term dominates all errors. Elsewhere the lower bound of
+order $M^b$ still applies. Consequently $U+V\ge c' M^{b_{d_i}}$
+everywhere for large $M$, again impossible. This proves the second
+assertion and completes the proof of Lemma~\ref{lem:crossing}.
+\qed
+\section{Approaching rational steps and formal normalization}
+\label{sec:formal}
+
+We assume the more general sequence hypothesis following
+Theorem~\ref{thm:action}. Formal series below are in the amplitude
+with coefficients real analytic in the other variables on a neighborhood
+of each real point. No common complex neighborhood of the coefficients
+is assumed.
+
+\subsection{Stationarity at the anchor}
+
+Write \(u^*(y,t,s)\) for the critical configuration with vertex zero
+fixed. The identity
+\[
+ \mathcal S(y+b,t,se^{\lambda b};u)
+                      =\mathcal S(y,t,s;u+b\mathbf 1)
+\]
+implies
+\[
+       (\partial_y+\lambda s\partial_s)E
+              =\partial_{u_0}\mathcal S(y,t,s;u^*).
+\]
+Indeed \(u^*_0\) is fixed and all the other partial derivatives on
+the right vanish. Thus all the stationarity equations and the
+zero-value equation hold through each tested order. For any fixed
+order this applies eventually along each approximating sequence.
+
+At a finite stage we may perform the substitution on the left of
+\eqref{eq:normal} with an analytic \(a=O(z)\), or subtract an endpoint
+difference as on the right with \(W=O(z)\). The former is an
+independent change of coordinate at each site, and the latter
+telescopes. Both preserve \eqref{eq:base} with \(k\) unchanged.
+They preserve stationarity and the value through the tested orders
+at the transformed configurations by the chain rule. These changes
+compose in the same class, since for a pair of endpoints with initial
+arguments \(y,z\) and \(y+t+d,z e^{\lambda d}\) the same coordinate
+change acts on each argument pair. The first displacement after these
+changes need no longer be zero, but is obtained by solving
+\[
+                    b+a(y+b,s e^{\lambda b};t)=0
+\]
+for the composite \(a\). Its coefficient of each fixed degree is bounded
+locally uniformly in the step, independently of the period. This is
+the only anchor estimate we will need.
+
+\subsection{Inverting a scaled difference}
+
+Fix \(t_0=2\pi p_0/q_0\in I\) reduced and put \(T=2\pi/q_0\).
+Use a tested sequence with \(\nu=t-t_0>0\), \(q\nu=O(1)\). Write
+\[
+ \Pi f(x)=\frac1{q_0}\sum_{i=0}^{q_0-1} f(x+it_0),\qquad
+ \nabla a_i=(a_{i+1}-a_i)/\nu,\quad
+ \nabla^- a_i=(a_i-a_{i-1})/\nu .
+\]
+The index \(i\) in a phase denotes an integer. The cyclic mean
+of a \(q\)-list is denoted by \([a]_q\), and \(\av f\) is the mean of \(f\)
+over the phase circle. The points \(y_i=y+it\)
+form a permuted uniform grid. Thus the cyclic averages of samples
+of any continuous periodic function tend to its circle mean.
+
+\begin{lemma}\label{lem:primitive}
+If \(\nabla a_i=f(y_i)+o(1)\) uniformly on the cycle, with a fixed
+continuous \(2\pi\)-periodic function \(f\) independent of \(\nu\) and \(q\), then uniformly
+\[
+          a_i-[a]_q=F(y_i)+o(1),
+     \qquad F'=\Pi f,\qquad \av F=0 .
+\]
+The same holds for \(\nabla^-\).
+\end{lemma}
+\begin{proof}
+The mean of \(f\) is zero by averaging. Each difference operator has a
+uniformly bounded inverse on centered lists in the sup norm, since
+a partial sum of increments costs at most \(q\nu\) times the norm
+of the data. For a fixed Fourier mode \(e^{\ii n x}\), \(n\ne0\),
+the forward inverse on the samples eventually multiplies by
+\(\nu/(e^{\ii nt}-1)\). Its limit is \(1/(\ii n)\) for \(q_0\mid n\)
+and zero otherwise. The backward quotient has the same limit.
+Approximate \(f\) uniformly by trigonometric polynomials, subtracting
+the sampled mean before each inversion. The mean-zero primitive on
+the circle is also bounded in the uniform norm by a constant times
+the norm of its derivative. This proves the assertion.
+\end{proof}
+
+\subsection{Two limiting actions}
+
+Let the current edge after finitely many changes still be denoted by \(L\).
+In an edge with \(x=y_i\), put \(u=u_i,\ g=\nabla u_i\), and scale
+\(s=\nu^\beta r\) with \(\beta>0\). Use the divided edge
+\[
+             \mathcal L(x,u,g,r)=
+        \nu^{-2}L(x+u,\nu g,\nu^\beta r e^{\lambda u};t).
+\]
+Suppose its Taylor coefficients at \(u=g=r=0\) converge as
+\(\nu\to0\), uniformly for \(x\) on the real phase circle, to those of
+\begin{equation}\label{eq:limittemplate}
+    -\tfrac12 k(\xi,t_0)\big(g-b(\xi,u,r)\big)^2
+                  +P(\xi,u,r),\qquad \xi=x+u ,
+\end{equation}
+where \(b\) and \(P\) vanish at \(r=0\), and are real analytic and periodic
+in their first argument. In the two uses below they are polynomials
+in \(r\). Write
+\[
+ A(\xi)=1/\Pi(1/k(\cdot,t_0))(\xi),\qquad
+ \bar b=\Pi b,\qquad \bar P=\Pi P,
+\]
+averaging the first argument only.
+
+\begin{lemma}\label{lem:passage}
+For each \(y\) there is a formal \(T\)-periodic stationary solution
+\(u(x,r)=O(r)\), \(u(y,r)=0\), with zero action, for the integrand
+\begin{equation}\label{eq:effective}
+        -\tfrac12 A(x+u)\big(u'-\bar b(x+u,u,r)\big)^2
+                         +\bar P(x+u,u,r).
+\end{equation}
+Here the prime denotes differentiation in \(x\), and the action is the
+integral over one period. All coefficients of the solution are
+real analytic in \(x\).
+\end{lemma}
+\begin{proof}
+Introduce the auxiliary momentum \(p_i=-\partial_g\mathcal L\)
+at the transformed stationary configuration. The equations are
+\[
+ \nabla u_i=g_i,\qquad \nabla^- p_i=-\partial_u\mathcal L.
+\]
+The partial derivative is taken at fixed \(g\), including the dependence
+through \(\xi=x+u\) in the limit. Solve the momentum equation
+\(p_i=-\partial_g\mathcal L\) for \(g_i\) by formal inversion. The
+linear coefficient \(k(y_i,t)\) is uniformly positive. Each fixed
+coefficient on the resulting right sides converges uniformly to the
+corresponding coefficient of
+\[
+           b+p/k,\qquad
+           \frac{k_\xi}{2k^2}p^2-p(b_\xi+b_u)-(P_\xi+P_u),
+\]
+at \(k=k(\xi,t_0)\). At \(r=0\), even before passage to the limit,
+the first right side starts with \(p/k(x,t)\) in the variables
+\(u,p\), and the second has no constant or linear terms by
+\eqref{eq:base}.
+
+Induct on the degree in \(r\). At each fixed degree the backward
+difference of the momentum coefficient uses only lower motion and
+momentum coefficients. Suppose those coefficients are uniformly
+within \(o(1)\) of samples of \(T\)-periodic analytic functions. Thus
+the backward right side at the new order is within \(o(1)\) of a
+sampled analytic profile. Lemma~\ref{lem:primitive} recovers the
+centered momentum coefficient as samples of a \(T\)-periodic function
+up to \(o(1)\). Its mean is fixed by setting the cyclic average of
+the forward right side to zero, since the unknown mean has coefficient
+\([1/k(y_i,t)]_q\) tending to a strictly positive number. This gives
+convergence including the mean. Apply the forward part of the lemma
+to obtain the centered position coefficient. Its constant is fixed
+by the first vertex, whose degree \(h\) coefficient for \(h>0\) is
+\(O(\nu^{\beta h})\) after scaling. Thus the limiting coefficient
+vanishes at \(y\). The induction starts with zero constant terms and
+determines the same lower coefficients for every truncation.
+Only equations through each fixed order are used. The fixed
+multipliers \(\nu^{-1},\nu^{-2}\) in the equations leave the vanishing
+of the tested coefficients exact for each finite cycle.
+
+Averaging the right sides holds the already obtained motions fixed,
+because they have period \(T\). Since
+\(\Pi(k_\xi/k^2)=A'/A^2\), the resulting differential equations are
+exactly the momentum equations of \eqref{eq:effective}. In the
+divided action one must substitute \(g\) before averaging. The square
+term then tends coefficientwise to \(-p^2/(2k)\), whose cyclic
+projection is \(-p^2/(2A)\). The mean over the grid converges to
+the mean of the limiting integrand by the same sampling argument.
+Every coefficient vanishes since the tested orders tend to infinity.
+This proves the lemma.
+\end{proof}
+
+\subsection{Vanishing at all resonances}
+
+If \(b=0\) and \(P=r^l e^{l\lambda u}V(\xi)\), \(l\ge1\),
+then \(\Pi V=0\). Indeed write \(V_0=\Pi V\). The first possible
+motion occurs at order \(l\), since the kinetic equation at each earlier
+order with zero lower motions is \((A u_h')'=0\), with zero anchor.
+At order \(2l\), writing \(v\) for the order-\(l\) motion, the value equation
+is
+\[
+    -\tfrac12\int_0^T A(v')^2\,dx
+                +\int_0^T v(\partial_x+l\lambda)V_0\,dx=0 .
+\]
+The order-\(l\) stationarity equation tested against \(v\) equates the second
+integral to \(\int_0^T A(v')^2\,dx\). Hence \(v\) is constant.
+Stationarity gives \((\partial_x+l\lambda)V_0=0\), so \(V_0=0\).
+
+For the other case of \eqref{eq:limittemplate}, take
+\[
+ b=r^j e^{j\lambda u}D(\xi),\qquad
+ P=\tfrac12 r^{2j} e^{2j\lambda u}U(\xi),\qquad
+ j\ge1,\quad \av D=0 .
+\]
+Then
+\begin{equation}\label{eq:doublezero}
+                          \Pi D=\Pi U=0 .
+\end{equation}
+In fact the limiting formal solution involves only powers of \(r^j\),
+by uniqueness of the anchored recursion. Equivalently, at each degree
+outside these powers the homogeneous kinetic equation with zero anchor
+forces the coefficient to vanish. Regard \(r^j\) as a new formal
+variable, also for even \(j\). Put \(C=\Pi D,\ B=\Pi U,\ \mu=j\lambda\).
+At first order in the new variable the equation says
+\(A(u_1'-C)\) is constant, necessarily zero since \(C\) has mean zero.
+At second order the zero value now gives \(\av B=0\).
+Proposition~\ref{prop:real} applies to \eqref{eq:effective}, proving
+\eqref{eq:doublezero}.
+
+Here is the elementary analytic division used to pass from rational
+steps to the whole interval.
+\begin{lemma}\label{lem:division}
+If \(f(y,t)\) is periodic and jointly real analytic and at each rational
+step its cyclic mean is identically zero, then
+\(\Delta_t v=v(y+t,t)-v(y,t)=f(y,t)\) has a jointly real analytic
+periodic solution of zero phase mean.
+\end{lemma}
+\begin{proof}
+The mean of \(f\) is zero by continuity. For \(n\ne0\) divide its \(n\)th
+Fourier coefficient by \(e^{\ii nt}-1\). The zeros of the denominator
+are real and simple. The hypothesis kills the numerator at every
+such step in \(I\), giving removable singularities. On a small complex
+neighborhood of a compact subinterval the Fourier coefficients decay
+uniformly exponentially. Outside disks of radius \(1/|n|\) about the
+zeros, the inverse denominator is uniformly bounded by rescaling and
+periodicity. For large \(|n|\) the disks meeting a smaller neighborhood
+lie in the first neighborhood with centers in \(I\). The maximum principle
+on each disk gives the same exponential bound there. Handle the
+finitely many remaining coefficients by removability. Normal convergence
+on a smaller phase strip proves the lemma.
+\end{proof}
+
+\subsection{The induction}
+
+At the start of stage \(j\ge1\) assume
+\[
+             L(y,0,z;t)=O(z^{2j-1}),\qquad
+             L_d(y,0,z;t)=O(z^j).
+\]
+These conditions hold at \(j=1\) by \eqref{eq:base}.
+
+\emph{The odd order.}
+Set \(l=2j-1\) and \(V=[z^l]L(y,0,z;t)\), where brackets with a
+monomial denote coefficient extraction. Use \(s=\nu^{2/l}r\).
+The divided edge has the pure-potential limit above with profile
+\(V(\cdot,t_0)\), since the linear terms in \(d\) gain at least
+\(\nu^{2j/l-1}\), and the unperturbed quadratic term survives.
+Every other omitted monomial has positive power of \(\nu\).
+Thus \(\Pi V(\cdot,t_0)=0\) at every rational \(t_0\).
+Use Lemma~\ref{lem:division} to solve \(\Delta_t W_l=V\)
+and subtract the endpoint difference in \eqref{eq:normal} for
+\(W=z^l W_l\). This kills the degree-\(l\) value without changing
+the derivative below degree \(j\).
+
+\emph{The even order.}
+Define \(kD=[z^j] L_d(y,0,z;t)\) in the new edge. This uses
+the full derivative after the preceding subtraction. In particular
+the term subtracted from the derivative there is
+\(z^l(\partial_y+l\lambda)W_l(y+t,t)\), which affects this
+coefficient when \(l=j=1\). Subtract the
+endpoint difference for \(W=c(t)z^j\), changing \(kD\) to
+\(kD-j\lambda c\) without changing the diagonal. Choose
+\[
+                 c(t)=\frac{\av D}{j\lambda\av{1/k}}
+\]
+and write \(D\) for the corrected function of zero mean. Now set
+\(s=\nu^{1/j}r\). In the divided edge only the quadratic term at
+\(z=0\), the coefficient of \(z^j d\) and the diagonal coefficient of
+\(z^{2j}\) survive. Completing the square gives the second case of
+\eqref{eq:limittemplate} with \(D\) as above and
+\[
+                   U=kD^2+2[z^{2j}]L(y,0,z;t)
+\]
+evaluated at \(t=t_0\). Thus \eqref{eq:doublezero} holds at every
+rational step.
+
+Solve \(\Delta_t a_j=D\) and perform the change on the left of
+\eqref{eq:normal} with \(a=z^j a_j\).
+The new second argument at \(d=0\) is \(z^jD\).
+The unperturbed quadratic term contributes \(-kD\) to the
+coefficient of \(z^j d\), canceling the previous \(kD\).
+Indeed the derivative of the new second argument at zero is
+\(1+z^j(\partial_y+j\lambda)a_j(y+t,t)\), and the correction
+to one multiplies a term already of order at least \(j\) in \(z\).
+The new diagonal term of order \(2j\) is \(U/2\), and there are
+no lower terms. Indeed the changes of phase and amplitude affect
+these leading terms only at higher orders. Solve
+\(\Delta_t W_{2j}=U/2\) and subtract the corresponding endpoint
+difference of degree \(2j\). This leaves the hypotheses at stage
+\(j+1\).
+
+The orders of the successive changes tend to infinity. Their formal
+composition gives \eqref{eq:normal} as a formal series in \(z\) with
+analytic coefficients. All uses of the limit lemma are at fixed
+finite stages. We next pass to convergence.
+\section{Joint analytic convergence}\label{sec:converge}
+
+The formal construction gives real analytic coefficients on the
+whole step interval. Their complex neighborhoods could a priori
+shrink with the order. We first recover a common domain by working
+with the momentum as a second unknown. We then estimate the size of
+the coefficients by moving the step off the real axis.
+
+\subsection{Projected equations}
+
+Use the edge at reference phase $y$ with independent displacement
+$u$ and excess increment $d$, writing
+\[
+  \mathcal L(y,t,u,d,s)=L(y+u,d,s e^{\lambda u};t).
+\]
+The formal change of vertex coordinate gives a formal solution
+$u=u(y,t,s)=O(s)$ of the stationarity equation, with $d=\Lap u$
+and $\Lap u=u(y+t)-u(y)$. Indeed the consecutive differences
+cancel from the two adjacent edges, and the remaining terms have
+zero first derivatives at zero new displacements. The change has
+invertible formal derivative there. These are identities for every
+step, including irrational steps.
+
+We impose $\av{u}=0$, with brackets denoting full phase mean.
+For this, replace the formal solution by
+\[
+           c(t,s)+u(y+c(t,s),t,s e^{\lambda c(t,s)}).
+\]
+The mean condition determines $c=O(s)$ successively with coefficient
+one. Stationarity is preserved, since adding a common displacement
+$c$ to both endpoints translates $y$ by $c$ and replaces $s$ by
+$s e^{\lambda c}$. This substitution also preserves the property
+that the value of the edge along the solution is a formal
+consecutive difference. We work with this normalized solution
+from now on.
+
+Put $p=-\mathcal L_d$ and
+$\nabla_t p=p(y)-p(y-t)$. Stationarity reads
+$\nabla_t p=-\mathcal L_u$. By \eqref{eq:base} we can solve
+analytically for $d$ in terms of $u,p,s$. This gives
+\begin{equation}\label{eq:convsys}
+ \Lap u=p/k+F(y,t,u,p,s),\qquad
+ \nabla_t p=G(y,t,u,p,s).
+\end{equation}
+Here $k=k(y,t)$. Both $F,G$ and their derivatives in $(u,p)$
+vanish at $u=p=s=0$. In particular the right sides have no
+translated unknowns.
+
+Project $G$ to its mean-free part by $Qv=v-\av v$.
+For given right sides $f,g$ in place of $F,G$, solve the resulting
+linear equations by
+\begin{equation}\label{eq:convinverse}
+ p^0=\nabla_t^{-1}Qg,\qquad
+ p=p^0-\frac{\av{p^0/k+f}}{\av{1/k}},\qquad
+ u=\Lap^{-1}(p/k+f).
+\end{equation}
+Both inverses are taken with zero mean. On a Fourier mode of
+index $l\ne0$ they divide by $1-e^{-\ii l t}$ and
+$e^{\ii l t}-1$, respectively. At every irrational real step
+these formulas are forced mode by mode at each order in $s$,
+where $f,g$ at that order use only lower coefficients of $u,p$.
+No estimate for the inverses at an irrational step is needed.
+
+\subsection{A common complex domain}
+
+Fix a compact subinterval of $I$ and a small open complex rectangle
+$\mathcal D$ about it whose closure has real part in $I$.
+Choose it small enough that $1/k$ is analytic on a neighborhood
+of the closed rectangle times a fixed phase strip, that
+$\av{1/k}$ stays away from zero, and that $F,G$ are analytic
+on a common product neighborhood there. On a slightly narrower
+phase strip use the Banach algebra $\mathcal B_\rho$ with norm
+\[
+            \|v\|_\rho=\sum_{l\in\ZZ}|\widehat v_l|e^{\rho|l|}.
+\]
+Cauchy estimates on the larger strip and a fixed polydisk in $u,p,s$
+give summable Fourier bounds and geometric bounds for the Taylor
+coefficients. Thus $F,G$ act analytically on a uniform small ball
+of $\mathcal B_\rho^2$ for $|s|$ small, with bounded holomorphic
+dependence on $t$.
+
+Every coefficient of $u,p$ extends holomorphically to $\mathcal D$
+with values in this same algebra. Induct in \eqref{eq:convinverse}.
+At each division all real poles of the individual Fourier
+components are removable. Indeed the numerator at real $t$ agrees
+with that of the given formal solution, and therefore vanishes
+at every zero of the denominator, which is simple. The quotient
+matches the given coefficient at all irrational real steps, hence
+at every real step by continuity. The second division uses the
+just reconstructed $p$ and its prescribed mean.
+
+To justify the norm assertion, for any holomorphic
+$v:\mathcal D\to\mathcal B_\rho$ and compact $E\subset\mathcal D$
+we have
+\[
+               \sum_l e^{\rho|l|}\sup_E|\widehat v_l|<\infty .
+\]
+In fact use the disk mean bound for $|\widehat v_l|$ with a fixed
+small radius, bound each disk integral by the integral on a
+slightly larger compact in $\mathcal D$, and sum. For large $|l|$
+the inverse multiplier is uniformly bounded outside the disks of
+radius $1/|l|$ about its poles, by rescaling and periodicity.
+On disks meeting $E$ apply the maximum principle to the quotient
+after removing the poles. Their closures lie in the larger
+compact for $|l|$ sufficiently large. The finitely many remaining
+quotients are holomorphic after removal. This proves local normal
+convergence of the divided series in $\mathcal B_\rho$ without
+any change in $\mathcal D$ between orders.
+
+\subsection{An exponential bound on the coefficients}
+
+For nonreal $t\in\mathcal D$ put
+$\delta=\min(1,|\operatorname{Im}t|)$. The inverse multipliers
+on all nonconstant modes have modulus at most
+$(1-e^{-|\operatorname{Im}t|})^{-1}$. The operator
+\eqref{eq:convinverse} thus has norm at most $C\delta^{-2}$.
+Apply this operator to $F,G$ by iteration. For $w=(u,p)$ the
+pair of nonlinearities has norm bounded by $C'(|s|+\|w\|^2)$
+and Lipschitz constant at most $C'(|s|+r)$ on the ball of
+radius $r$, for small $r,|s|$. It follows that the iteration
+is a contraction of the ball of radius $a_0\delta^2$ into itself
+when $|s|\le c_0\delta^4$. Choose the positive constant $a_0$
+sufficiently small first and then $c_0$, independently of $t$.
+This iteration uses only the divided equations. It never evaluates
+a function at the translated phase $y+t$, which for nonreal $t$ could
+leave the strip.
+Its fixed point is analytic in $s$ by locally uniform convergence,
+and its coefficients are precisely those of the recursion.
+Cauchy estimates give
+\[
+             \|w_j(t)\|\le C_1(C_2\delta^{-4})^j,\qquad
+             w_j=[s^j]w .
+\]
+
+Fix a compact subset of $\mathcal D$ and disks of a common small
+radius centered at its points and contained in $\mathcal D$.
+For any norm-one continuous linear functional $\ell$ on
+$\mathcal B_\rho^2$ apply the disk mean inequality to
+$\log|\ell(w_j(t))|$, using holomorphy through the real axis
+proved above. The displayed bound holds almost everywhere on each
+disk, and the disk averages of $\log(1/\delta)$ are bounded
+uniformly by integrability of $|\log r|$ at $r=0$.
+Taking the supremum over $\ell$ now gives
+$\|w_j(t)\|\le C_3 C_4^j$ throughout the compact subset.
+This proves joint analytic convergence. Both equations in
+\eqref{eq:convsys}, including the discarded mean equation,
+hold on real steps by their formal identities.
+
+\subsection{The analytic consecutive difference}
+
+Set $a(y,z;t)=u(y,t,z)$ and denote the left side of
+\eqref{eq:normal} by $\widetilde L(y,d,z;t)$. Its diagonal
+$\widetilde L(y,0,z;t)$ is a formal consecutive difference by
+construction and the mean normalization. Its full mean and
+each resonant Fourier coefficient at the corresponding real
+steps therefore vanish identically in $z$ by convergence.
+The same division argument as above gives a periodic analytic
+primitive $W$ of zero phase mean with
+\[
+                \Lap W(y,z;t)=\widetilde L(y,0,z;t).
+\]
+Indeed the compact bounds for the divided Fourier series hold
+uniformly on smaller closed $z$ disks, giving joint holomorphy.
+Here $W=0$ for $z=0$.
+
+Subtract $W(y+t+d,z e^{\lambda d};t)-W(y,z;t)$ from
+$\widetilde L$. The result vanishes for $d=0$. Its $d$ derivative
+there is independent of $y$. To see this, the new action is
+stationary at zero displacements by the invertible vertex
+substitution and cancellation of the consecutive differences.
+The derivative coming from the common displacement in a single
+edge vanishes identically by the diagonal identity. Thus the
+$d$ derivative agrees at consecutive phases, so is constant in
+phase for irrational steps and hence for all steps by continuity.
+The subtracted derivative is
+$(\partial_y+\lambda z\partial_z)W(y+t,z;t)$.
+Call the remaining derivative $c_1(t,z)$. Since $c_1(t,0)=0$, we may add
+to $W$ the analytic function
+\[
+                      \int_0^z \frac{c_1(t,r)}{\lambda r}\,dr .
+\]
+This leaves the diagonal identity unchanged and kills the remaining
+$d$ derivative. Analytic division by $d^2$ now gives
+\eqref{eq:normal}, with $K(y,0,0;t)=k(y,t)>0$.
+This proves Theorem~\ref{thm:action}.
+\qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Chen} B. Chen, \emph{A local analytic integral at every
+rational leaf of a filled twist band}, part of the Physics Commons submission
+\href{https://github.com/bochencs/pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity/blob/96a097f0908ef105642ff08e9149180e5cb775b0/modules/JOINT-12138.md}{PC-12138}, 2026.
+\bibitem{FS} C. Fierobe and A. Sorrentino,
+\emph{On the existence of periodic invariant curves for analytic
+families of twist maps and billiards}, Rev. Mat. Iberoam. 42
+(2026), 299--322. \href{https://doi.org/10.4171/RMI/1595}{doi:10.4171/RMI/1595}.
+\bibitem{Phase} OpenAI, \emph{Continuous phase foliations create
+analytic caustic collars}, September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Continuous-Phase-Foliations-Create-Analytic-Caustic-Collars-September-24-2026}{preprint}.
+\bibitem{Collar} OpenAI, \emph{Rigidity of smooth billiards with a
+continuous caustic collar}, September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026}{preprint}.
+\end{thebibliography}
+\endgroup
+\end{document}
