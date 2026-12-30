@@ -1,0 +1,18 @@
+The following Lean sources include portions released under the Apache License, Version 2.0.
+The copies in this folder apply to those portions. Each source identifies its modifications.
+
+PrimePeriod/Divide.lean
+The Formal Papers contributors, 2026. See licenses/LICENSE-PaperLib.
+https://github.com/google-deepmind/formal-papers-2024/tree/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.14108/Papers/arxiv_2401_14108
+
+PrimePeriod/Implicit.lean, PrimePeriod/IntervalMean.lean and the parameter integral lemma of PrimePeriod/Integral.lean
+Google DeepMind Formal Papers. See licenses/LICENSE-PaperLib.
+https://github.com/google-deepmind/formal-papers/tree/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Analysis
+
+PrimePeriod/Integral.lean, interval integral of a power series
+The Tau Ceti contributors, 2026. See licenses/LICENSE-TauCeti.
+TauCeti/Analysis/Analytic/IntervalIntegral.lean, revision 040e460d13a512f97280ca701265d75f71114490.
+
+PrimePeriod/Moving.lean, fixed-endpoint differentiation on a compact rectangle
+Michael Brackx, 2026. See licenses/LICENSE-PaperLib.
+https://github.com/brackxm/clifford-analysis-lean/blob/8758034a34886c4ad38766695b010c6b1f3ad4e6/ClassicalAnalysis/Calculus/VariableLimitIntegral.lean

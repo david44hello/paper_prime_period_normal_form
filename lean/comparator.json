@@ -1,0 +1,29 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PrimePeriod.theorem11",
+    "PrimePeriod.Rigidity.proposition21",
+    "PrimePeriod.Crossing.lemma31",
+    "PrimePeriod.Primitive.lemma_4_1_reduced",
+    "PrimePeriod.Primitive.Bridge.limit_action",
+    "PrimePeriod.Division.lemma4_3",
+    "PrimePeriod.sequence_criterion",
+    "PrimePeriod.sparse_primes",
+    "PrimePeriod.necessary",
+    "PrimePeriod.anchored_branch",
+    "PrimePeriod.tested_application",
+    "PrimePeriod.FirstOrder.prime_first_order",
+    "PrimePeriod.FirstOrder.derivative_step_three",
+    "PrimePeriod.FixedOrder.counterexample",
+    "PrimePeriod.FixedOrder.leading_coefficient",
+    "PrimePeriod.ZeroExponent.counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
